@@ -15,6 +15,7 @@ Brand palette is the DS Digital site theme (#05080F) plus the amber accent.
 
 import math
 import os
+import shutil
 import random
 import subprocess
 import sys
@@ -24,7 +25,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "assets", "fonts")
 SFX = os.path.join(HERE, "assets", "sfx")
 OUT = os.path.join(HERE, "out")
-FFMPEG = os.environ.get("FFMPEG", "/home/user/tools/package/ffmpeg")
+def _find_ffmpeg():
+    """$FFMPEG, then PATH, then the binary bundled with imageio-ffmpeg."""
+    env = os.environ.get("FFMPEG")
+    if env:
+        return env
+    which = shutil.which("ffmpeg")
+    if which:
+        return which
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
+
+
+FFMPEG = _find_ffmpeg()
 
 # ----------------------------------------------------------------- palette
 INK = (5, 8, 15)
