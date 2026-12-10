@@ -1,9 +1,0 @@
-# build + QA artefacts
-ads/ds-digital/out/_*.mp4
-ads/ds-digital/out/_*.m4a
-ads/ds-digital/out/still-*.png
-ads/ds-digital/out/qa/
-ads/ds-digital/assets/shots/
-__pycache__/
-node_modules/
-.scratch/
